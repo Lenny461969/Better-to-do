@@ -1021,6 +1021,57 @@
   .perm-grid{ display: grid; grid-template-columns: 1fr; gap: 7px; margin: 10px 0; }
   .perm{ display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); cursor: pointer; }
   .perm input{ width: 15px; height: 15px; accent-color: var(--accent); }
+  /* --- Chat --- */
+  #chatApp[hidden]{ display: none; }
+  #chatApp{ position: fixed; inset: 0; z-index: 50; background: rgba(6,10,16,0.92); display: flex; }
+  .chat-shell{ position: relative; display: flex; width: 100%; height: 100%; max-width: 1100px; margin: 0 auto; background: var(--bg); border-left: 1px solid var(--panel-edge); border-right: 1px solid var(--panel-edge); }
+  .chat-side{ width: 250px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--panel-edge); overflow-y: auto; padding: 14px 10px; }
+  .cs-brand{ font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: var(--accent); padding: 0 6px 4px; }
+  .cs-sec{ font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 16px 6px 6px; }
+  .cs-item{ display: flex; width: 100%; align-items: center; gap: 6px; text-align: left; background: transparent; border: none; color: var(--muted); padding: 7px 8px; border-radius: 6px; cursor: pointer; font: inherit; font-size: 13.5px; }
+  .cs-item:hover{ background: rgba(255,255,255,0.04); color: var(--text); }
+  .cs-item.on{ background: var(--accent-dim); color: var(--accent); }
+  .cs-item small{ margin-left: auto; color: var(--muted); font-size: 11px; }
+  .cs-hash{ opacity: 0.7; width: 16px; text-align: center; flex-shrink: 0; }
+  .cs-act{ display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 4px; }
+  .chat-main{ flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .chat-head{ display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--panel-edge); }
+  .chat-title{ font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chat-head-act{ display: flex; gap: 6px; flex-wrap: wrap; }
+  .chat-ico{ background: transparent; border: 1px solid var(--panel-edge); color: var(--text); width: 34px; height: 34px; border-radius: 7px; cursor: pointer; font-size: 15px; flex-shrink: 0; }
+  .chat-ico:hover{ border-color: var(--accent); color: var(--accent); }
+  .chat-burger{ display: none; }
+  .chat-list{ flex: 1; overflow-y: auto; padding: 14px 16px; }
+  .ch-msg{ display: flex; gap: 10px; padding: 7px 0; }
+  .ch-msg.reply{ margin-left: 34px; }
+  .ch-av{ width: 34px; height: 34px; font-size: 14px; flex-shrink: 0; }
+  .ch-body{ min-width: 0; flex: 1; }
+  .ch-meta{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ch-name{ font-size: 13.5px; cursor: pointer; }
+  .ch-name:hover{ color: var(--accent); }
+  .ch-time{ font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); }
+  .ch-text{ white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; margin-top: 2px; }
+  .ch-act{ display: flex; gap: 14px; margin-top: 4px; }
+  .ch-act button{ background: none; border: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; padding: 0; }
+  .ch-act button:hover{ color: var(--accent); }
+  .ch-sec{ font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 4px; }
+  .ch-empty{ color: var(--muted); text-align: center; padding: 48px 0; font-size: 13.5px; }
+  .ch-back{ margin-bottom: 10px; }
+  .chat-compose{ display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--panel-edge); align-items: flex-end; }
+  .chat-compose textarea{ flex: 1; resize: none; min-height: 40px; max-height: 120px; background: var(--panel); color: var(--text); border: 1px solid var(--panel-edge); border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 14px; }
+  .chat-compose textarea:focus{ outline: none; border-color: var(--accent); }
+  .chat-compose textarea:disabled, .chat-compose .add-btn:disabled{ opacity: 0.5; cursor: not-allowed; }
+  .chat-dlg{ position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(6,10,16,0.72); }
+  .chat-dlg-card{ width: 100%; max-width: 380px; max-height: 100%; overflow: auto; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 10px; padding: 16px; }
+  .chat-dlg-card .auth-input{ margin-top: 6px; width: 100%; }
+  .chat-dlg-card .xfer-warn{ margin-top: 10px; }
+  .rp-msg{ margin: 6px 0 0; }
+  #chatApp [hidden]{ display: none !important; }
+  @media (max-width: 720px){
+    .chat-side{ position: absolute; z-index: 4; top: 0; bottom: 0; left: 0; width: min(280px, 85vw); transform: translateX(-100%); transition: transform 0.2s ease; }
+    #chatApp.side-open .chat-side{ transform: none; box-shadow: 0 0 40px rgba(0,0,0,0.6); }
+    .chat-burger{ display: block; }
+  }
 </style>
 </head>
 <body class="locked">
@@ -1086,6 +1137,7 @@
       <button class="sync-chip" id="syncChip" hidden></button>
       <span class="who" id="whoami"></span>
       <button class="xfer-btn" id="xferBtn">Auf anderes Gerät übertragen</button>
+      <button class="clear-btn" id="chatBtn" hidden>Chat</button>
       <button class="clear-btn" id="accBtn" hidden>Konto</button>
       <button class="clear-btn" id="logoutBtn">Abmelden</button>
       <button class="clear-btn" id="clearDone">Erledigte löschen</button>
@@ -4721,7 +4773,7 @@ var qrcode = function() {
       let h = this.handlers.get(topic);
       if(!h){
         for(const k of this.handlers.keys()){
-          if(k.endsWith('/#') && topic.startsWith(k.slice(0, -1))){ h = this.handlers.get(k); break; }
+          if((k.indexOf('#') >= 0 || k.indexOf('+') >= 0) && mqMatch(k, topic)){ h = this.handlers.get(k); break; }
         }
       }
       if(h) try{ h(str, link.idx, topic); }catch(e){ console.error(e); }
@@ -5086,6 +5138,7 @@ var qrcode = function() {
     handleIncoming();
     startSync();
     ownerAfterEnter();
+    chatBoot();
   }
 
   async function createAccount(name, pw, disp, remember){
@@ -5535,9 +5588,18 @@ var qrcode = function() {
     // Inhaber: den privaten Inhaber-Schlüssel zuerst mit dem neuen Passwort verpacken und veröffentlichen.
     const ownB = OWN.me ? await ownerWrap(keys.master, OWN.me.raw) : null;
     if(ownB && await hub.pub(OWNK_TOPIC, JSON.stringify(ownB)) === 0) throw new Error('net');
+    // Chat-Schlüssel des Kontos ebenfalls mit dem neuen Passwort verpacken (sonst gingen sie verloren).
+    if(!isOwnerName() && !CID.me){ try{ await getIdentity(); }catch(e){} }
+    let cidB = null;
+    if(!isOwnerName() && CID.me && CID.me.raw){
+      const ce = await encJson(keys.enc, CID.me.raw);
+      cidB = { v: 1, rev: Date.now(), iv: ce.iv, ct: ce.ct };
+      if(await hub.pub(NSX + '/k/' + await hashOf(ACC.user), JSON.stringify(cidB)) === 0) throw new Error('net');
+    }
     // Erst den neuen Eintrag veröffentlichen, dann die Daten mit dem neuen Schlüssel – so melden sich andere Geräte sauber ab.
     if(await publishRec(rec) === 0) throw new Error('net');
     if(ownB){ OWN.me.bundle = ownB; lsSet(OWNK_KEY, ownB); }
+    if(cidB){ CID.me.bundle = cidB; lsSet(CID_KEY + ACC.user, cidB); }
     ACC.keys = keys; SY.remoteAuth = keys.auth;
     saveSession();
     SY.remoteSig = '';
@@ -5760,11 +5822,18 @@ var qrcode = function() {
     { id: 'clear', n: '„Erledigte löschen“ benutzen' },
     { id: 'transfer', n: 'Per QR-Code übertragen und importieren' },
     { id: 'backup', n: 'Backups herunterladen und einlesen' },
-    { id: 'bg', n: 'Hintergrund wechseln' }
+    { id: 'bg', n: 'Hintergrund wechseln' },
+    { id: 'chat_read', n: 'Chat öffnen und mitlesen' },
+    { id: 'chat_write', n: 'In öffentlichen Kanälen und Gruppen schreiben' },
+    { id: 'comment', n: 'Beiträge kommentieren' },
+    { id: 'dm', n: 'Direktnachrichten schreiben' },
+    { id: 'channel_create', n: 'Kanäle und Gruppen erstellen' },
+    { id: 'ownchan', n: 'Eigenen Kanal betreiben' },
+    { id: 'report', n: 'Nutzer und Nachrichten melden' }
   ];
   const PERM_IDS = PERMS.map(p => p.id);
 
-  const OWN = { rec: null, signPub: null, ecdhPub: null, me: null, waiters: [], netWait: false, seenNet: false, users: new Map(), ctls: new Map(), ui: null, timer: null };
+  const OWN = { rec: null, signPub: null, ecdhPub: null, me: null, waiters: [], netWait: false, seenNet: false, users: new Map(), ctls: new Map(), reports: new Map(), ui: null, timer: null };
   const ME = { ctl: null, t: null, subFor: '', regTimer: null };
   const PEND = { roles: null, ctl: null };
   let ROLES = { rev: 0, roles: [], def: PERM_IDS.slice() };
@@ -5894,6 +5963,7 @@ var qrcode = function() {
     const mark = (el, ok) => { if(!el) return; el.disabled = !ok; el.classList.toggle('noperm', !ok); };
     mark(addBtn, can('add')); mark(input, can('add')); mark(clearDoneBtn, can('clear'));
     mark(document.getElementById('xferBtn'), can('transfer'));
+    const cb = document.getElementById('chatBtn'); if(cb){ cb.hidden = !ACC; mark(cb, can('chat_read')); }
     const bg = document.getElementById('bgToggle'); if(bg) bg.classList.toggle('noperm', !can('bg'));
     list.classList.toggle('np-toggle', !can('toggle'));
     list.classList.toggle('np-delete', !can('delete'));
@@ -5903,6 +5973,7 @@ var qrcode = function() {
   function setBlocked(){
     const on = !!(document.getElementById('banScreen') || document.getElementById('warnScreen'));
     const w = document.querySelector('.wrap'); if(w) w.inert = on;
+    const c = document.getElementById('chatApp'); if(c) c.inert = on;
   }
   function overlay(id, cls, html){
     let el = document.getElementById(id);
@@ -5954,7 +6025,7 @@ var qrcode = function() {
   function applyCtl(c){
     ME.ctl = c;
     lsSet(CTL_KEY + ACC.user, c);
-    if(c.banned) showBan(c.banned); else removeOverlay('banScreen');
+    if(c.banned){ showBan(c.banned); if(typeof closeChat === 'function') closeChat(); } else removeOverlay('banScreen');
     applyPerms();
     checkWarns();
   }
@@ -6035,6 +6106,7 @@ var qrcode = function() {
     if(!net.recs.length && hub.up() > 0) hub.pub(OWNK_TOPIC, JSON.stringify(used));
     hub.on(REG_WILD, onRegMsg);
     hub.on(CTL_WILD, onCtlWild);
+    hub.on(RP_WILD, onRpMsg);
     applyPerms();
     return true;
   }
@@ -6106,6 +6178,12 @@ var qrcode = function() {
   function permBoxes(sel){
     return PERMS.map(x => '<label class="perm"><input type="checkbox" data-perm="' + x.id + '"' + (sel.indexOf(x.id) >= 0 ? ' checked' : '') + '> ' + esc(x.n) + '</label>').join('');
   }
+  function composerHtml(ui){
+    return '<div class="own-compose"><textarea id="ownMsg" maxlength="' + (ui.mode === 'warn' ? 600 : 200) + '" placeholder="' +
+      (ui.mode === 'warn' ? 'Abmahnungstext – genau das sieht die Person auf dem roten Bildschirm' : 'Grund der Sperre (optional)') + '">' + esc(ui.text || '') + '</textarea>' +
+      '<div class="xfer-actions"><button class="add-btn" type="button" data-act="send">' + (ui.mode === 'warn' ? 'Abmahnung senden' : 'Jetzt sperren') + '</button>' +
+      '<button class="ghost-btn sm" type="button" data-act="cancel">Abbrechen</button></div></div>';
+  }
   function ownerPaneRender(){
     const pane = document.getElementById('ownPane');
     if(!pane || !OWN.me) return;
@@ -6123,7 +6201,7 @@ var qrcode = function() {
       const open = warns.filter(w => u.a.indexOf(w.id) < 0).length;
       const banned = c && c.banned;
       const role = c && c.role ? ROLES.roles.find(r => r.id === c.role) : null;
-      const ui = OWN.ui && OWN.ui.h === u.h ? OWN.ui : null;
+      const ui = OWN.ui && OWN.ui.h === u.h && !OWN.ui.rid ? OWN.ui : null;
       h += '<div class="own-user" data-h="' + esc(u.h) + '">' +
         '<div class="own-top"><div class="avatar own-av" style="--hue:' + hueOf(u.n) + '">' + esc(u.dn.charAt(0).toUpperCase()) + '</div>' +
         '<div class="dev-info"><div class="dev-name">' + esc(u.dn) +
@@ -6138,11 +6216,23 @@ var qrcode = function() {
           (banned ? '<button class="ghost-btn sm" type="button" data-act="unban">Entsperren</button>'
                   : '<button class="ghost-btn sm danger-btn" type="button" data-act="ban">Sperren</button>') +
           (warns.length ? '<button class="ghost-btn sm" type="button" data-act="clearwarn">Abmahnungen löschen</button>' : '') + '</div>' +
-        (ui ? '<div class="own-compose"><textarea id="ownMsg" maxlength="' + (ui.mode === 'warn' ? 600 : 200) + '" placeholder="' +
-              (ui.mode === 'warn' ? 'Abmahnungstext – genau das sieht die Person auf dem roten Bildschirm' : 'Grund der Sperre (optional)') + '">' + esc(ui.text || '') + '</textarea>' +
-              '<div class="xfer-actions"><button class="add-btn" type="button" data-act="send">' + (ui.mode === 'warn' ? 'Abmahnung senden' : 'Jetzt sperren') + '</button>' +
-              '<button class="ghost-btn sm" type="button" data-act="cancel">Abbrechen</button></div></div>' : '') +
+        (ui ? composerHtml(ui) : '') +
         '</div>';
+    });
+    const reps = Array.from(OWN.reports.values()).sort((a, b) => b.ts - a.ts);
+    h += '</div><div class="acct-sec"><h4>Meldungen (' + reps.length + ')</h4>' +
+      (reps.length ? '' : '<p class="xfer-note">Keine offenen Meldungen.</p>');
+    reps.forEach(r => {
+      const ui = OWN.ui && OWN.ui.rid === r.rid ? OWN.ui : null;
+      h += '<div class="own-user" data-rid="' + esc(r.rid) + '">' +
+        '<div class="dev-name">@' + esc(r.by) + ' meldet @' + esc(r.to) + '</div>' +
+        '<div class="dev-sub">' + esc(fmtDT(r.ts)) + ' · Kanal: ' + esc(r.ch === 'dm' ? 'Direktnachricht' : r.ch) + '</div>' +
+        '<p class="xfer-note rp-msg">Grund: ' + esc(r.why || '—') + '<br>Nachricht: „' + esc(r.t) + '“</p>' +
+        '<div class="own-act"><button class="ghost-btn sm" type="button" data-act="rp-warn">Abmahnen</button>' +
+        '<button class="ghost-btn sm danger-btn" type="button" data-act="rp-ban">Sperren</button>' +
+        (r.mid && r.ch !== 'dm' ? '<button class="ghost-btn sm" type="button" data-act="rp-del">Nachricht löschen</button>' : '') +
+        '<button class="ghost-btn sm" type="button" data-act="rp-done">Erledigt</button></div>' +
+        (ui ? composerHtml(ui) : '') + '</div>';
     });
     h += '</div><div class="acct-sec"><h4>Rollen &amp; Berechtigungen</h4>' +
       '<p class="xfer-note">Jede Rolle legt fest, was ein Konto in der App darf. Konten ohne Rolle bekommen die Standard-Rechte. Der Inhaber darf immer alles.</p>' +
@@ -6170,10 +6260,21 @@ var qrcode = function() {
     if(!b || b.tagName === 'SELECT' || !OWN.me) return;
     const act = b.dataset.act;
     const row = b.closest('.own-user'), card = b.closest('.role-card');
-    const u = row ? OWN.users.get(row.dataset.h) : null;
+    const u = (act === 'send' && OWN.ui && OWN.ui.u) ? OWN.ui.u : (row && row.dataset.h ? OWN.users.get(row.dataset.h) : null);
+    const rp = row && row.dataset.rid ? OWN.reports.get(row.dataset.rid) : null;
     const offline = () => flash('Keine Verbindung zum Sync-Netz – nichts wurde gesendet.');
     try{
-      if(u && (act === 'warn' || act === 'ban')){
+      if(rp && (act === 'rp-warn' || act === 'rp-ban')){
+        const tu = await userFor(rp.to);
+        OWN.ui = { mode: act === 'rp-warn' ? 'warn' : 'ban', h: tu.h, u: tu, rid: rp.rid, text: '' }; ownerPaneRender();
+        const t = document.getElementById('ownMsg'); if(t) t.focus();
+      } else if(rp && act === 'rp-del'){
+        if(!confirm('Diese Nachricht für alle löschen?')) return;
+        if(await ownerDelMsg(rp.ch, rp.mid)) flash('Nachricht gelöscht.'); else offline();
+      } else if(rp && act === 'rp-done'){
+        await hub.pub(NSX + '/rp/' + rp.rid, '');
+        OWN.reports.delete(rp.rid); ownerPaneRender();
+      } else if(u && (act === 'warn' || act === 'ban')){
         OWN.ui = { mode: act, h: u.h, text: '' }; ownerPaneRender();
         const t = document.getElementById('ownMsg'); if(t) t.focus();
       } else if(act === 'cancel'){
@@ -6278,6 +6379,634 @@ var qrcode = function() {
       authError('Das Inhaber-Konto konnte nicht eingerichtet werden. Bitte versuche es erneut.');
     }
   }
+
+  // =========================================================
+  // Chat: öffentliche Kanäle, eigener Kanal, private Gruppen, Direktnachrichten,
+  // Kommentare und Melden. Alles läuft über dieselben öffentlichen Server wie die Konten.
+  //  - Öffentliche Kanäle: Klartext, jede Nachricht ist vom Absender signiert.
+  //  - Private Gruppen: mit einem Gruppenschlüssel verschlüsselt, der im Einladungscode steckt.
+  //  - Direktnachrichten: Ende-zu-Ende verschlüsselt (ECDH zwischen den Chat-Schlüsseln).
+  //  - Meldungen: nur für den Inhaber lesbar verschlüsselt.
+  // =========================================================
+  const NSX = 'mt/' + NS;
+  const META_WILD = NSX + '/m/#', RP_WILD = NSX + '/rp/#';
+  const CID_KEY = 'mission_cid_v1:', PIN_KEY = 'mission_pins_v1', PRIV_KEY = 'mission_chpriv_v1:';
+  const CHDEL_KEY = 'mission_chdel_v1', REPORTED_KEY = 'mission_reported_v1';
+  const MSG_TTL = 14 * 86400000, MSG_MAX_LEN = 1000, MSG_KEEP = 400;
+  const GENERAL = { id: 'general', kind: 'pub', name: 'allgemein', by: '' };
+
+  // MQTT-Filter (+ und #) gegen ein Thema prüfen
+  function mqMatch(f, t){
+    const a = f.split('/'), b = t.split('/');
+    for(let i = 0; i < a.length; i++){
+      if(a[i] === '#') return true;
+      if(i >= b.length) return false;
+      if(a[i] !== '+' && a[i] !== b[i]) return false;
+    }
+    return a.length === b.length;
+  }
+
+  const CHAT = {
+    el: null, open: false, cur: null, curFilter: null, msgs: new Map(), tomb: new Set(), metas: new Map(),
+    chdel: new Set(lsGet(CHDEL_KEY, [])), dm: new Map(), priv: [], h: '', token: 0, thread: null, lastSend: 0,
+    renderT: null, sideT: null, items: new Map(), subs: []
+  };
+  const msgText = m => JSON.stringify(['msg', m.ch, m.id, m.n, m.ts, m.t, m.re || '']);
+  const profText = p => JSON.stringify(['prof', p.n, p.sp, p.ep]);
+  const metaText = o => JSON.stringify(['chan', o.id, o.k, o.name, o.by, o.ts]);
+  const HASHES = new Map();
+  function hashOf(name){
+    if(!HASHES.has(name)) HASHES.set(name, topicsFor(name).then(t => t.dat.split('/').pop()));
+    return HASHES.get(name);
+  }
+  const ownChanId = async name => 'o-' + (await hashOf(name)).slice(0, 24);
+  const newMid = () => Date.now().toString(36) + randomId().slice(0, 6);
+
+  // ---- Chat-Schlüssel des Kontos (Signatur + ECDH), mit dem Konto-Schlüssel verpackt und synchronisiert ----
+  const CID = { me: null, user: '', loading: null };
+  async function verifyProf(p){
+    try{ return await ecVerify(await importPub(p.sp, EC_SIGN, ['verify']), p.sig, profText(p)); }catch(e){ return false; }
+  }
+  async function getIdentity(){
+    if(!ACC) return null;
+    if(isOwnerName()){
+      for(let i = 0; i < 40 && !OWN.me; i++) await wait(250);
+      return OWN.me ? { sign: OWN.me.sign, dh: OWN.me.dh, sp: OWN.rec.sp, ep: OWN.rec.ep, owner: true } : null;
+    }
+    if(CID.me && CID.user === ACC.user) return CID.me;
+    if(!CID.loading) CID.loading = loadIdentity().finally(() => { CID.loading = null; });
+    return CID.loading;
+  }
+  async function loadIdentity(){
+    const user = ACC.user, h = await hashOf(user);
+    const tryDec = async b => { try{ const o = await decJson(ACC.keys.enc, b.iv, b.ct); return o && o.s && o.e && o.sp && o.ep ? o : null; }catch(e){ return null; } };
+    let bundle = lsGet(CID_KEY + user, null), raw = bundle ? await tryDec(bundle) : null;
+    if(!raw){
+      const net = await hub.probe(NSX + '/k/' + h, 800, 2500);
+      for(const c of net.recs.slice().sort((a, b) => (b.rev || 0) - (a.rev || 0))){ raw = await tryDec(c); if(raw){ bundle = c; break; } }
+      if(!raw){
+        if(net.up === 0) throw new Error('offline');
+        const sg = await crypto.subtle.generateKey(EC_SIGN, true, ['sign', 'verify']);
+        const dh = await crypto.subtle.generateKey(EC_DH, true, ['deriveBits']);
+        raw = {
+          s: toB64(new Uint8Array(await crypto.subtle.exportKey('pkcs8', sg.privateKey))),
+          e: toB64(new Uint8Array(await crypto.subtle.exportKey('pkcs8', dh.privateKey))),
+          sp: await pubRaw(sg.publicKey), ep: await pubRaw(dh.publicKey)
+        };
+        const e = await encJson(ACC.keys.enc, raw);
+        bundle = { v: 1, rev: Date.now(), iv: e.iv, ct: e.ct };
+        if(await hub.pub(NSX + '/k/' + h, JSON.stringify(bundle)) === 0) throw new Error('net');
+      }
+    }
+    lsSet(CID_KEY + user, bundle);
+    const me = {
+      sign: await crypto.subtle.importKey('pkcs8', fromB64(raw.s), EC_SIGN, false, ['sign']),
+      dh: await crypto.subtle.importKey('pkcs8', fromB64(raw.e), EC_DH, false, ['deriveBits']),
+      sp: raw.sp, ep: raw.ep, raw: raw, bundle: bundle,
+      signPub: await importPub(raw.sp, EC_SIGN, ['verify']), ecdhPub: await importPub(raw.ep, EC_DH, [])
+    };
+    CID.me = me; CID.user = user;
+    const p = { v: 1, n: user, dn: ACC.rec.dn || user, sp: me.sp, ep: me.ep, ts: Date.now() };
+    p.sig = await ecSignWith(me.sign, profText(p));
+    hub.pub(NSX + '/p/' + h, JSON.stringify(p));
+    return me;
+  }
+  function chatBoot(){ setTimeout(() => { if(ACC && !(ME.ctl && ME.ctl.banned)) getIdentity().catch(() => {}); }, 6000); }
+
+  // ---- Öffentliche Schlüssel anderer Konten (beim ersten Sehen festgehalten) ----
+  const PEERS = new Map(), PEER_MISS = new Map();
+  async function resolvePeer(name){
+    const h = await hashOf(name);
+    const r = await hub.probe(NSX + '/p/' + h, 600, 2000);
+    const good = [];
+    for(const p of r.recs){
+      if(p && p.v === 1 && p.n === name && typeof p.sp === 'string' && typeof p.ep === 'string' && await verifyProf(p)) good.push(p);
+    }
+    good.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    const pins = lsGet(PIN_KEY, {}), pin = pins[name];
+    let use = null;
+    if(pin){
+      use = good.find(p => p.sp === pin.sp && p.ep === pin.ep) || null;
+      if(!use && good.length) return { bad: true };
+      if(!use) use = { sp: pin.sp, ep: pin.ep };
+    } else if(good.length){
+      use = good[0]; pins[name] = { sp: use.sp, ep: use.ep }; lsSet(PIN_KEY, pins);
+    }
+    if(!use) return null;
+    return { sp: use.sp, ep: use.ep, signPub: await importPub(use.sp, EC_SIGN, ['verify']), ecdhPub: await importPub(use.ep, EC_DH, []) };
+  }
+  async function peerKeys(name){
+    if(OWN.rec && OWN.rec.n === name) return { sp: OWN.rec.sp, ep: OWN.rec.ep, signPub: OWN.signPub, ecdhPub: OWN.ecdhPub, owner: true };
+    if(ACC && ACC.user === name && CID.me && CID.user === name) return CID.me;
+    const miss = PEER_MISS.get(name);
+    if(miss && Date.now() - miss < 60000) return null;
+    if(!PEERS.has(name)) PEERS.set(name, resolvePeer(name).catch(() => null));
+    const r = await PEERS.get(name);
+    if(!r){ PEERS.delete(name); PEER_MISS.set(name, Date.now()); }
+    return r;
+  }
+  async function verifyMsg(m){
+    const pk = await peerKeys(m.n);
+    if(!pk) return 'unk';
+    if(pk.bad) return 'bad';
+    return (await ecVerify(pk.signPub, m.sig, msgText(m))) ? 'ok' : 'bad';
+  }
+
+  // ---- Chat öffnen / schließen ----
+  const $c = sel => CHAT.el && CHAT.el.querySelector(sel);
+  function chatSub(filter, fn){ hub.on(filter, fn); CHAT.subs.push(filter); }
+  async function openChat(){
+    if(!ACC) return;
+    if(!can('chat_read')) return denied('chat_read');
+    buildShell();
+    CHAT.open = true; CHAT.el.hidden = false;
+    CHAT.h = await hashOf(ACC.user);
+    loadPriv();
+    chatSub(META_WILD, onMeta);
+    chatSub(NSX + '/d/' + CHAT.h + '/#', (s, i, t) => ingestDm(s, t, 'in'));
+    chatSub(NSX + '/d/+/' + CHAT.h + '/#', (s, i, t) => ingestDm(s, t, 'out'));
+    selectChannel(CHAT.cur || GENERAL);
+    getIdentity().catch(() => flash('Chat-Schlüssel konnten nicht geladen werden. Prüfe die Verbindung.'));
+  }
+  function closeChat(){
+    CHAT.subs.splice(0).forEach(f => hub.off(f));
+    if(CHAT.curFilter){ hub.off(CHAT.curFilter); CHAT.curFilter = null; }
+    CHAT.open = false;
+    if(CHAT.el) CHAT.el.hidden = true;
+  }
+  function loadPriv(){
+    CHAT.priv = [];
+    lsGet(PRIV_KEY + ACC.user, []).forEach(async g => {
+      try{
+        const aes = await crypto.subtle.importKey('raw', fromB64(g.key), 'AES-GCM', false, ['encrypt', 'decrypt']);
+        CHAT.priv.push({ id: g.id, kind: 'priv', name: g.name, key: g.key, aes: aes, by: g.by || '' });
+        schedSide();
+      }catch(e){}
+    });
+  }
+  const savePriv = () => lsSet(PRIV_KEY + ACC.user, CHAT.priv.map(g => ({ id: g.id, name: g.name, key: g.key, by: g.by })));
+
+  // ---- Kanal wählen ----
+  function selectChannel(ch){
+    if(CHAT.curFilter){ hub.off(CHAT.curFilter); CHAT.curFilter = null; }
+    CHAT.cur = ch; CHAT.msgs = new Map(); CHAT.tomb = new Set(); CHAT.thread = null; CHAT.token++;
+    if(ch.kind !== 'dm'){
+      CHAT.curFilter = NSX + '/x/' + ch.id + '/#';
+      hub.on(CHAT.curFilter, onX);
+    }
+    if(ch.kind === 'own' && ch.by === ACC.user) publishOwnMeta(ch);
+    CHAT.el.classList.remove('side-open');
+    renderSide(); renderMain(true);
+  }
+  async function myOwnChannel(){
+    return { id: await ownChanId(ACC.user), kind: 'own', name: 'Mein Kanal', by: ACC.user };
+  }
+  async function publishOwnMeta(ch){
+    try{
+      if(CHAT.metas.has(ch.id) || !can('ownchan')) return;
+      const id = await getIdentity(); if(!id) return;
+      const o = { v: 1, id: ch.id, k: 'own', name: ACC.rec.dn || ACC.user, by: ACC.user, ts: Date.now() };
+      o.sig = await ecSignWith(id.sign, metaText(o));
+      hub.pub(NSX + '/m/' + ch.id, JSON.stringify(o));
+    }catch(e){}
+  }
+
+  // ---- Kanal-Verzeichnis ----
+  async function onMeta(str, idx, topic){
+    const id = String(topic).split('/').pop();
+    if(!str){ CHAT.metas.delete(id); return schedSide(); }
+    let o; try{ o = JSON.parse(str); }catch(e){ return; }
+    if(!o || o.v !== 1 || o.id !== id) return;
+    if(o.del){
+      if(OWN.signPub && await ecVerify(OWN.signPub, o.sig, JSON.stringify(['chdel', o.id, o.ts]))){
+        CHAT.chdel.add(id); lsSet(CHDEL_KEY, Array.from(CHAT.chdel).slice(-200)); CHAT.metas.delete(id); schedSide();
+      }
+      return;
+    }
+    if(CHAT.chdel.has(id) || (o.k !== 'pub' && o.k !== 'own') || !NAME_RE.test(String(o.by || ''))) return;
+    if(o.k === 'own' && id !== await ownChanId(o.by)) return;
+    if(await verifyMsgLike(o) === 'bad') return;
+    CHAT.metas.set(id, { id: id, kind: o.k, name: String(o.name || '').slice(0, 40) || o.by, by: o.by, ts: Number(o.ts) || 0 });
+    schedSide();
+  }
+  async function verifyMsgLike(o){
+    const pk = await peerKeys(o.by);
+    if(!pk) return 'unk';
+    if(pk.bad) return 'bad';
+    return (await ecVerify(pk.signPub, o.sig, metaText(o))) ? 'ok' : 'bad';
+  }
+
+  // ---- Nachrichten eines Kanals ----
+  async function onX(str, idx, topic){
+    const ch = CHAT.cur;
+    if(!ch || ch.kind === 'dm') return;
+    const parts = String(topic).split('/'), last = parts[parts.length - 1];
+    if(parts[parts.length - 2] !== ch.id) return;
+    if(last.indexOf('del.') === 0){
+      if(!str || !OWN.signPub) return;
+      try{
+        const o = JSON.parse(str);
+        if(o && o.del === last.slice(4) && await ecVerify(OWN.signPub, o.sig, JSON.stringify(['del', ch.id, o.del, o.ts]))){ CHAT.tomb.add(o.del); schedRender(); }
+      }catch(e){}
+      return;
+    }
+    if(!str){ CHAT.msgs.delete(last); return schedRender(); }
+    const token = CHAT.token;
+    try{
+      const o = JSON.parse(str);
+      if(!o || o.v !== 1 || o.ch !== ch.id || o.id !== last) return;
+      let b = o;
+      if(ch.kind === 'priv') b = await decJson(ch.aes, o.iv, o.ct);
+      const m = { id: last, ch: ch.id, n: String(b.n || ''), dn: String(b.dn || b.n || '').slice(0, 30), ts: Number(b.ts) || 0,
+                  t: String(b.t || '').slice(0, MSG_MAX_LEN), re: String(b.re || '').slice(0, 40), sig: String(b.sig || ''), topic: String(topic) };
+      if(!NAME_RE.test(m.n) || !m.ts || !m.t) return;
+      if(Date.now() - m.ts > MSG_TTL){ if(m.n === ACC.user) hub.pub(m.topic, ''); return; }
+      if(ch.kind === 'own' && !m.re && m.ch !== await ownChanId(m.n)) return;
+      m.v = await verifyMsg(m);
+      if(m.v === 'bad' || token !== CHAT.token) return;
+      CHAT.msgs.set(m.id, m);
+      if(CHAT.msgs.size > MSG_KEEP){
+        const old = Array.from(CHAT.msgs.values()).sort((a, b) => a.ts - b.ts)[0];
+        CHAT.msgs.delete(old.id);
+      }
+      schedRender();
+    }catch(e){}
+  }
+
+  // ---- Direktnachrichten ----
+  function dmBox(peer){
+    if(!CHAT.dm.has(peer)) CHAT.dm.set(peer, { name: peer, msgs: new Map(), last: 0 });
+    return CHAT.dm.get(peer);
+  }
+  async function dmAes(peerName, usages){
+    const pk = await peerKeys(peerName);
+    if(!pk || pk.bad) return pk ? 'bad' : null;
+    const id = await getIdentity();
+    if(!id) return null;
+    return dhKey(await crypto.subtle.deriveBits({ name: 'ECDH', public: pk.ecdhPub }, id.dh, 256), usages);
+  }
+  async function ingestDm(str, topic, dir){
+    try{
+      const parts = String(topic).split('/'), mid = parts[parts.length - 1];
+      if(!str){
+        CHAT.dm.forEach(b => b.msgs.delete(mid));
+        return schedRender();
+      }
+      const o = JSON.parse(str);
+      if(!o || o.v !== 1 || o.id !== mid || !NAME_RE.test(String(o.n)) || !NAME_RE.test(String(o.to)) || o.n === o.to) return;
+      if(parts[parts.length - 3] !== await hashOf(o.to) || parts[parts.length - 2] !== await hashOf(o.n)) return;
+      if(dir === 'in' ? o.to !== ACC.user : o.n !== ACC.user) return;
+      const peer = dir === 'in' ? o.n : o.to;
+      const key = await dmAes(peer, ['decrypt']);
+      if(!key || key === 'bad') return;
+      const b = await decJson(key, o.iv, o.ct);
+      if(!b || b.n !== o.n) return;
+      const m = { id: mid, ch: 'dm', n: o.n, dn: String(b.dn || o.n).slice(0, 30), ts: Number(b.ts) || 0, t: String(b.t || '').slice(0, MSG_MAX_LEN), re: '', v: 'ok', topic: String(topic) };
+      if(!m.ts || !m.t) return;
+      if(Date.now() - m.ts > MSG_TTL){ if(m.n === ACC.user) hub.pub(m.topic, ''); return; }
+      const box = dmBox(peer);
+      box.msgs.set(mid, m); box.last = Math.max(box.last, m.ts);
+      schedSide(); schedRender();
+    }catch(e){}
+  }
+
+  // ---- Senden ----
+  async function sendText(text, re){
+    const ch = CHAT.cur;
+    text = String(text || '').trim().slice(0, MSG_MAX_LEN);
+    if(!ch || !text) return false;
+    if(Date.now() - CHAT.lastSend < 1200){ flash('Nicht so schnell …'); return false; }
+    const perm = ch.kind === 'dm' ? 'dm' : re ? 'comment' : ch.kind === 'own' ? 'ownchan' : 'chat_write';
+    if(!can(perm)){ denied(perm); return false; }
+    if(ch.kind === 'own' && !re && ch.by !== ACC.user){ flash('Hier kann nur @' + ch.by + ' Beiträge schreiben. Du kannst kommentieren.'); return false; }
+    const id = await getIdentity();
+    if(!id){ flash('Chat-Schlüssel nicht verfügbar. Bitte später erneut versuchen.'); return false; }
+    CHAT.lastSend = Date.now();
+    const mid = newMid(), ts = Date.now(), dn = ACC.rec.dn || ACC.user;
+    let n = 0;
+    if(ch.kind === 'dm'){
+      const key = await dmAes(ch.peer, ['encrypt']);
+      if(!key || key === 'bad'){ flash(key ? 'Der Schlüssel von @' + ch.peer + ' hat sich geändert – nichts gesendet.' : '@' + ch.peer + ' hat den Chat noch nicht benutzt.'); return false; }
+      const e = await encJson(key, { n: ACC.user, dn: dn, ts: ts, t: text });
+      const topic = NSX + '/d/' + await hashOf(ch.peer) + '/' + CHAT.h + '/' + mid;
+      n = await hub.pub(topic, JSON.stringify({ v: 1, id: mid, n: ACC.user, to: ch.peer, iv: e.iv, ct: e.ct }));
+      if(n > 0){ const box = dmBox(ch.peer); box.msgs.set(mid, { id: mid, ch: 'dm', n: ACC.user, dn: dn, ts: ts, t: text, re: '', v: 'ok', topic: topic }); box.last = ts; }
+    } else {
+      const m = { id: mid, ch: ch.id, n: ACC.user, ts: ts, t: text, re: re || '' };
+      m.sig = await ecSignWith(id.sign, msgText(m));
+      const topic = NSX + '/x/' + ch.id + '/' + mid;
+      let payload;
+      if(ch.kind === 'priv'){
+        const e = await encJson(ch.aes, { n: m.n, dn: dn, ts: ts, t: text, re: m.re, sig: m.sig });
+        payload = { v: 1, id: mid, ch: ch.id, iv: e.iv, ct: e.ct };
+      } else payload = { v: 1, id: mid, ch: ch.id, n: m.n, dn: dn, ts: ts, t: text, re: m.re, sig: m.sig };
+      n = await hub.pub(topic, JSON.stringify(payload));
+      if(n > 0) CHAT.msgs.set(mid, Object.assign({ dn: dn, v: 'ok', topic: topic }, m));
+    }
+    if(n === 0){ flash('Keine Verbindung zum Sync-Netz – Nachricht nicht gesendet.'); return false; }
+    schedRender(); schedSide();
+    return true;
+  }
+  async function deleteMsg(m){
+    if(m.n === ACC.user){
+      await hub.pub(m.topic, '');
+      CHAT.msgs.delete(m.id); CHAT.dm.forEach(b => b.msgs.delete(m.id));
+    } else if(isOwner() && m.ch !== 'dm'){
+      if(!(await ownerDelMsg(m.ch, m.id))) return flash('Keine Verbindung zum Sync-Netz.');
+      CHAT.tomb.add(m.id);
+    }
+    schedRender();
+  }
+
+  // ---- Melden ----
+  async function sendReport(m, why){
+    if(!OWN.ecdhPub) return flash('Es gibt noch keinen Inhaber, an den gemeldet werden kann.');
+    const rep = lsGet(REPORTED_KEY, {});
+    if(rep[m.n] && Date.now() - rep[m.n] < 3600000) return flash('Du hast @' + m.n + ' gerade erst gemeldet.');
+    const body = { by: ACC.user, to: m.n, ch: m.ch, mid: m.id, t: m.t.slice(0, 300), why: String(why || '').slice(0, 300), ts: Date.now() };
+    const eph = await crypto.subtle.generateKey(EC_DH, true, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'ECDH', public: OWN.ecdhPub }, eph.privateKey, 256);
+    const e = await encJson(await dhKey(bits, ['encrypt']), body);
+    const n = await hub.pub(NSX + '/rp/' + newMid(), JSON.stringify({ v: 1, ep: await pubRaw(eph.publicKey), iv: e.iv, ct: e.ct }));
+    if(n === 0) return flash('Keine Verbindung zum Sync-Netz – Meldung nicht gesendet.');
+    rep[m.n] = Date.now(); lsSet(REPORTED_KEY, rep);
+    flash('Danke, die Meldung ging an den Inhaber.');
+  }
+
+  // ---- Inhaber: Meldungen, Nachrichten und Kanäle löschen ----
+  async function onRpMsg(str, idx, topic){
+    const rid = String(topic || '').split('/').pop();
+    if(!str){ OWN.reports.delete(rid); ownerPaneRenderSoon(); return; }
+    if(!OWN.me) return;
+    try{
+      const m = JSON.parse(str);
+      if(!m || m.v !== 1) return;
+      const bits = await crypto.subtle.deriveBits({ name: 'ECDH', public: await importPub(m.ep, EC_DH, []) }, OWN.me.dh, 256);
+      const o = await decJson(await dhKey(bits, ['decrypt']), m.iv, m.ct);
+      if(!o || !NAME_RE.test(String(o.by || '')) || !NAME_RE.test(String(o.to || ''))) return;
+      OWN.reports.set(rid, { rid: rid, by: o.by, to: o.to, ch: String(o.ch || '').slice(0, 40), mid: String(o.mid || '').slice(0, 40),
+                             t: String(o.t || '').slice(0, 300), why: String(o.why || '').slice(0, 300), ts: Number(o.ts) || 0 });
+      ownerPaneRenderSoon();
+    }catch(e){}
+  }
+  async function userFor(name){
+    const h = await hashOf(name);
+    return OWN.users.get(h) || { h: h, n: name, dn: name, c: 0, s: 0, a: [] };
+  }
+  async function ownerDelMsg(ch, mid){
+    const o = { v: 1, del: mid, ch: ch, ts: Date.now() };
+    o.sig = await ecSignWith(OWN.me.sign, JSON.stringify(['del', ch, mid, o.ts]));
+    return (await hub.pub(NSX + '/x/' + ch + '/del.' + mid, JSON.stringify(o))) > 0;
+  }
+  async function ownerDelChannel(id){
+    const o = { v: 1, id: id, del: true, ts: Date.now() };
+    o.sig = await ecSignWith(OWN.me.sign, JSON.stringify(['chdel', id, o.ts]));
+    const ok = (await hub.pub(NSX + '/m/' + id, JSON.stringify(o))) > 0;
+    if(ok){ CHAT.chdel.add(id); lsSet(CHDEL_KEY, Array.from(CHAT.chdel).slice(-200)); CHAT.metas.delete(id); }
+    return ok;
+  }
+
+  // ---- Oberfläche ----
+  const schedRender = () => { clearTimeout(CHAT.renderT); CHAT.renderT = setTimeout(() => renderMain(false), 80); };
+  const schedSide = () => { clearTimeout(CHAT.sideT); CHAT.sideT = setTimeout(renderSide, 120); };
+  const fmtTime = ts => {
+    const d = new Date(ts), t = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    return new Date().toDateString() === d.toDateString() ? t : d.toLocaleDateString('de-DE') + ' ' + t;
+  };
+
+  function buildShell(){
+    if(CHAT.el) return;
+    const el = document.createElement('div');
+    el.id = 'chatApp'; el.hidden = true;
+    el.innerHTML =
+      '<div class="chat-shell">' +
+        '<aside class="chat-side" id="chSide"></aside>' +
+        '<section class="chat-main">' +
+          '<header class="chat-head"><button class="chat-ico chat-burger" id="chBurger" type="button" aria-label="Kanäle">☰</button>' +
+            '<div class="chat-title" id="chTitle"></div><div class="chat-head-act" id="chHeadAct"></div>' +
+            '<button class="chat-ico" id="chClose" type="button" aria-label="Chat schließen">✕</button></header>' +
+          '<div class="chat-list" id="chList" aria-live="polite"></div>' +
+          '<div class="chat-compose" id="chCompose"><textarea id="chInput" rows="1" maxlength="' + MSG_MAX_LEN + '" placeholder="Nachricht schreiben …"></textarea>' +
+            '<button class="add-btn" id="chSend" type="button">Senden</button></div>' +
+        '</section></div>';
+    document.body.appendChild(el);
+    CHAT.el = el;
+    $c('#chClose').addEventListener('click', closeChat);
+    $c('#chBurger').addEventListener('click', () => el.classList.toggle('side-open'));
+    $c('#chSend').addEventListener('click', doSend);
+    $c('#chInput').addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); doSend(); } });
+    $c('#chList').addEventListener('click', listClick);
+    $c('#chHeadAct').addEventListener('click', headClick);
+    $c('#chSide').addEventListener('click', sideClick);
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && CHAT.open && !$c('#chDlg')) closeChat(); });
+  }
+  async function doSend(){
+    const inp = $c('#chInput');
+    const ok = await sendText(inp.value, CHAT.thread || '');
+    if(ok){ inp.value = ''; inp.focus(); }
+  }
+  async function renderSide(){
+    if(!CHAT.open || !CHAT.el) return;
+    const items = new Map();
+    const sideItem = (ch, label, extra) => {
+      items.set(ch.id, ch);
+      return '<button class="cs-item' + (CHAT.cur && CHAT.cur.id === ch.id ? ' on' : '') + '" type="button" data-ch="' + esc(ch.id) + '">' + label + (extra || '') + '</button>';
+    };
+    const mine = await myOwnChannel();
+    const pubs = Array.from(CHAT.metas.values()).filter(c => c.kind === 'pub').sort((a, b) => a.name.localeCompare(b.name));
+    const owns = Array.from(CHAT.metas.values()).filter(c => c.kind === 'own' && c.by !== ACC.user).sort((a, b) => a.name.localeCompare(b.name));
+    const dms = Array.from(CHAT.dm.values()).sort((a, b) => b.last - a.last);
+    const canMake = can('channel_create');
+    let h = '<div class="cs-brand">CHAT</div><div class="cs-sec">Öffentlich</div>' +
+      sideItem(GENERAL, '<span class="cs-hash">#</span> allgemein') +
+      pubs.map(c => sideItem(c, '<span class="cs-hash">#</span> ' + esc(c.name))).join('') +
+      (owns.length ? '<div class="cs-sec">Kanäle von Nutzern</div>' + owns.map(c => sideItem(c, '<span class="cs-hash">★</span> ' + esc(c.name), '<small>@' + esc(c.by) + '</small>')).join('') : '') +
+      '<div class="cs-sec">Mein Bereich</div>' + sideItem(mine, '<span class="cs-hash">★</span> Mein Kanal') +
+      CHAT.priv.map(c => sideItem(c, '<span class="cs-hash">🔒</span> ' + esc(c.name))).join('') +
+      '<div class="cs-act">' + (canMake ? '<button type="button" class="ghost-btn sm" data-new="chan">+ Kanal</button><button type="button" class="ghost-btn sm" data-new="group">+ Gruppe</button>' : '') +
+      '<button type="button" class="ghost-btn sm" data-new="join">Beitreten</button></div>' +
+      '<div class="cs-sec">Direkt</div>' +
+      dms.map(b => sideItem({ id: 'dm:' + b.name, kind: 'dm', name: '@' + b.name, peer: b.name }, '<span class="cs-hash">@</span> ' + esc(b.name))).join('') +
+      '<div class="cs-act"><button type="button" class="ghost-btn sm" data-new="dm">+ Neue Nachricht</button></div>';
+    CHAT.items = items;
+    $c('#chSide').innerHTML = h;
+  }
+  function sideClick(ev){
+    const n = ev.target.closest('[data-new]');
+    if(n) return newDialog(n.dataset.new);
+    const b = ev.target.closest('[data-ch]');
+    if(b && CHAT.items.has(b.dataset.ch)) selectChannel(CHAT.items.get(b.dataset.ch));
+  }
+
+  const avatar = n => '<div class="avatar ch-av" style="--hue:' + hueOf(n) + '">' + esc(n.charAt(0).toUpperCase()) + '</div>';
+  function msgHtml(m, o){
+    const isOwnerMsg = OWN.rec && m.n === OWN.rec.n;
+    const mine = m.n === ACC.user;
+    const cnt = o.count;
+    return '<div class="ch-msg' + (o.reply ? ' reply' : '') + '" data-id="' + esc(m.id) + '">' + avatar(m.n) +
+      '<div class="ch-body"><div class="ch-meta"><b class="ch-name" data-user="' + esc(m.n) + '">' + esc(m.dn || m.n) + '</b>' +
+      (isOwnerMsg ? '<span class="tag">Inhaber</span>' : '') +
+      (m.v === 'unk' ? '<span class="tag warnc" title="Absender konnte nicht überprüft werden">?</span>' : '') +
+      '<span class="ch-time">' + esc(fmtTime(m.ts)) + '</span></div>' +
+      '<div class="ch-text">' + esc(m.t) + '</div>' +
+      '<div class="ch-act">' +
+        (o.thread ? '<button type="button" data-a="thread">💬 ' + (cnt ? cnt + ' Kommentar' + (cnt > 1 ? 'e' : '') : 'Kommentieren') + '</button>' : '') +
+        (!mine ? '<button type="button" data-a="report">⚑ Melden</button>' : '') +
+        (mine || (isOwner() && m.ch !== 'dm') ? '<button type="button" data-a="del">Löschen</button>' : '') +
+      '</div></div></div>';
+  }
+  function renderMain(forceBottom){
+    if(!CHAT.open || !CHAT.el || !CHAT.cur) return;
+    const ch = CHAT.cur, list = $c('#chList'), thread = CHAT.thread;
+    const near = forceBottom || (list.scrollHeight - list.scrollTop - list.clientHeight < 80);
+    const now = Date.now();
+    const all = (ch.kind === 'dm' ? Array.from((CHAT.dm.get(ch.peer) || { msgs: new Map() }).msgs.values()) : Array.from(CHAT.msgs.values()))
+      .filter(m => !CHAT.tomb.has(m.id) && now - m.ts < MSG_TTL).sort((a, b) => (a.ts - b.ts) || (a.id < b.id ? -1 : 1));
+    const parent = thread ? all.find(m => m.id === thread) : null;
+    if(thread && !parent) CHAT.thread = null;
+    let title = ch.kind === 'dm' ? '@ ' + esc(ch.peer) : ch.kind === 'own' ? '★ ' + esc(ch.by === ACC.user ? 'Mein Kanal' : ch.name) : ch.kind === 'priv' ? '🔒 ' + esc(ch.name) : '# ' + esc(ch.name);
+    let html = '';
+    if(CHAT.thread){
+      const reps = all.filter(m => m.re === CHAT.thread);
+      html = '<button type="button" class="ghost-btn sm ch-back" data-a="back">← Zurück zum Kanal</button>' + msgHtml(parent, { thread: false }) +
+        '<div class="ch-sec">' + reps.length + ' Kommentar' + (reps.length === 1 ? '' : 'e') + '</div>' +
+        reps.map(m => msgHtml(m, { reply: true })).join('');
+      title += ' · Kommentare';
+    } else {
+      const top = all.filter(m => !m.re), counts = {};
+      all.forEach(m => { if(m.re) counts[m.re] = (counts[m.re] || 0) + 1; });
+      html = top.length ? top.map(m => msgHtml(m, { thread: ch.kind !== 'dm', count: counts[m.id] || 0 })).join('')
+        : '<div class="ch-empty">Noch keine Nachrichten. Schreib die erste!</div>';
+    }
+    $c('#chTitle').innerHTML = title;
+    // Kopfzeilen-Aktionen
+    let act = '';
+    if(ch.kind === 'priv') act += '<button type="button" class="ghost-btn sm" data-h="invite">Einladungscode</button><button type="button" class="ghost-btn sm" data-h="leave">Verlassen</button>';
+    const meta = CHAT.metas.get(ch.id);
+    if(ch.kind === 'pub' && ch.id !== 'general' && meta && (meta.by === ACC.user || isOwner())) act += '<button type="button" class="ghost-btn sm danger-btn" data-h="delchan">Kanal löschen</button>';
+    $c('#chHeadAct').innerHTML = act;
+    list.innerHTML = html;
+    // Eingabefeld
+    const inp = $c('#chInput'), canWrite = ch.kind === 'dm' ? can('dm')
+      : CHAT.thread ? can('comment') : ch.kind === 'own' ? (ch.by === ACC.user && can('ownchan')) : can('chat_write');
+    const foreign = ch.kind === 'own' && ch.by !== ACC.user && !CHAT.thread;
+    $c('#chCompose').hidden = foreign;
+    inp.disabled = !canWrite; $c('#chSend').disabled = !canWrite;
+    inp.placeholder = !canWrite ? 'Dafür hast du keine Berechtigung.' : CHAT.thread ? 'Kommentar schreiben …' : ch.kind === 'dm' ? 'Nachricht an @' + ch.peer + ' …' : 'Nachricht schreiben …';
+    if(near) list.scrollTop = list.scrollHeight;
+  }
+  function listClick(ev){
+    const b = ev.target.closest('[data-a]'), nm = ev.target.closest('[data-user]');
+    if(nm && !b){
+      const u = nm.dataset.user;
+      if(u !== ACC.user && can('dm')) startDm(u);
+      return;
+    }
+    if(!b) return;
+    if(b.dataset.a === 'back'){ CHAT.thread = null; return renderMain(false); }
+    const row = b.closest('[data-id]'); if(!row) return;
+    const all = CHAT.cur.kind === 'dm' ? Array.from((CHAT.dm.get(CHAT.cur.peer) || { msgs: new Map() }).msgs.values()) : Array.from(CHAT.msgs.values());
+    const m = all.find(x => x.id === row.dataset.id); if(!m) return;
+    if(b.dataset.a === 'thread'){ CHAT.thread = m.id; renderMain(true); $c('#chInput').focus(); }
+    else if(b.dataset.a === 'del'){ if(confirm('Diese Nachricht löschen?')) deleteMsg(m); }
+    else if(b.dataset.a === 'report'){
+      if(!can('report')) return denied('report');
+      chatDialog('Melden', '<p class="xfer-note">Du meldest eine Nachricht von <b>@' + esc(m.n) + '</b> an den Inhaber:<br>„' + esc(m.t.slice(0, 160)) + '“</p>' +
+        '<label class="fld">Grund (optional)<textarea class="auth-input" id="dlgWhy" maxlength="300" rows="3"></textarea></label>', 'Melden',
+        () => sendReport(m, $c('#dlgWhy').value));
+    }
+  }
+  function startDm(peer){
+    dmBox(peer);
+    selectChannel({ id: 'dm:' + peer, kind: 'dm', name: '@' + peer, peer: peer });
+  }
+  async function headClick(ev){
+    const b = ev.target.closest('[data-h]'); if(!b) return;
+    const ch = CHAT.cur;
+    if(b.dataset.h === 'invite'){
+      const code = 'G1.' + toB64(U8(JSON.stringify({ i: ch.id, n: ch.name, k: ch.key })));
+      try{ await navigator.clipboard.writeText(code); flash('Einladungscode kopiert. Wer ihn hat, kann lesen und schreiben.'); }
+      catch(e){ chatDialog('Einladungscode', '<p class="xfer-note">Wer diesen Code hat, kann lesen und schreiben. Gib ihn nur an Personen weiter, die dabei sein sollen.</p><textarea class="auth-input" readonly rows="4">' + esc(code) + '</textarea>', null); }
+    } else if(b.dataset.h === 'leave'){
+      if(!confirm('Gruppe „' + ch.name + '“ auf diesem Gerät verlassen? Mit dem Einladungscode kannst du wieder beitreten.')) return;
+      CHAT.priv = CHAT.priv.filter(g => g.id !== ch.id); savePriv(); selectChannel(GENERAL);
+    } else if(b.dataset.h === 'delchan'){
+      if(!confirm('Kanal „' + ch.name + '“ für alle löschen?')) return;
+      const meta = CHAT.metas.get(ch.id);
+      if(meta && meta.by === ACC.user){ await hub.pub(NSX + '/m/' + ch.id, ''); CHAT.metas.delete(ch.id); selectChannel(GENERAL); }
+      else if(isOwner()){ if(await ownerDelChannel(ch.id)) selectChannel(GENERAL); else flash('Keine Verbindung zum Sync-Netz.'); }
+    }
+  }
+
+  // ---- kleine Dialoge im Chat ----
+  function chatDialog(title, body, okText, onOk){
+    const old = $c('#chDlg'); if(old) old.remove();
+    const d = document.createElement('div');
+    d.id = 'chDlg'; d.className = 'chat-dlg';
+    d.innerHTML = '<div class="chat-dlg-card" role="dialog" aria-modal="true"><div class="role-title">' + esc(title) + '</div>' + body +
+      '<p class="xfer-warn" id="dlgErr" hidden></p><div class="xfer-actions">' + (okText ? '<button class="add-btn" id="dlgOk" type="button">' + esc(okText) + '</button>' : '') +
+      '<button class="ghost-btn" id="dlgNo" type="button">' + (okText ? 'Abbrechen' : 'Schließen') + '</button></div></div>';
+    CHAT.el.appendChild(d);
+    const first = d.querySelector('input,textarea'); if(first) first.focus();
+    const close = () => d.remove();
+    d.querySelector('#dlgNo').addEventListener('click', close);
+    d.addEventListener('click', e => { if(e.target === d) close(); });
+    if(okText) d.querySelector('#dlgOk').addEventListener('click', async () => {
+      const r = await onOk();
+      if(typeof r === 'string'){ const er = d.querySelector('#dlgErr'); er.textContent = r; er.hidden = false; } else close();
+    });
+  }
+  function newDialog(kind){
+    if(kind === 'chan'){
+      if(!can('channel_create')) return denied('channel_create');
+      chatDialog('Öffentlichen Kanal erstellen', '<p class="xfer-note">Öffentliche Kanäle sehen und lesen alle Konten.</p><label class="fld">Name<input class="auth-input" id="dlgName" maxlength="30" autocomplete="off"></label>', 'Erstellen', async () => {
+        const name = $c('#dlgName').value.trim().replace(/\s+/g, ' ');
+        if(name.length < 2) return 'Der Name braucht mindestens 2 Zeichen.';
+        const id = await getIdentity(); if(!id) return 'Chat-Schlüssel nicht verfügbar. Bitte später erneut versuchen.';
+        const o = { v: 1, id: 'c' + randomId().slice(0, 10), k: 'pub', name: name.slice(0, 30), by: ACC.user, ts: Date.now() };
+        o.sig = await ecSignWith(id.sign, metaText(o));
+        if(await hub.pub(NSX + '/m/' + o.id, JSON.stringify(o)) === 0) return 'Keine Verbindung zum Sync-Netz.';
+        CHAT.metas.set(o.id, { id: o.id, kind: 'pub', name: o.name, by: ACC.user, ts: o.ts });
+        selectChannel(CHAT.metas.get(o.id));
+      });
+    } else if(kind === 'group'){
+      if(!can('channel_create')) return denied('channel_create');
+      chatDialog('Private Gruppe erstellen', '<p class="xfer-note">Nur wer den Einladungscode hat, kann die Gruppe lesen. Die Nachrichten sind verschlüsselt.</p><label class="fld">Name<input class="auth-input" id="dlgName" maxlength="30" autocomplete="off"></label>', 'Erstellen', async () => {
+        const name = $c('#dlgName').value.trim().replace(/\s+/g, ' ');
+        if(name.length < 2) return 'Der Name braucht mindestens 2 Zeichen.';
+        await addPrivate({ id: 'g' + randomId().slice(0, 10), name: name.slice(0, 30), key: toB64(crypto.getRandomValues(new Uint8Array(32))), by: ACC.user }, true);
+      });
+    } else if(kind === 'join'){
+      chatDialog('Gruppe beitreten', '<label class="fld">Einladungscode<textarea class="auth-input" id="dlgCode" rows="3" spellcheck="false"></textarea></label>', 'Beitreten', async () => {
+        try{
+          const code = $c('#dlgCode').value.trim();
+          if(code.indexOf('G1.') !== 0) throw 0;
+          const o = JSON.parse(new TextDecoder().decode(fromB64(code.slice(3))));
+          if(!/^g[0-9a-f]{10}$/.test(o.i) || typeof o.k !== 'string' || fromB64(o.k).length !== 32) throw 0;
+          await addPrivate({ id: o.i, name: String(o.n || 'Gruppe').slice(0, 30), key: o.k, by: '' }, false);
+        }catch(e){ return 'Dieser Einladungscode ist ungültig.'; }
+      });
+    } else if(kind === 'dm'){
+      if(!can('dm')) return denied('dm');
+      chatDialog('Neue Direktnachricht', '<label class="fld">Benutzername<input class="auth-input" id="dlgName" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false"></label>', 'Öffnen', async () => {
+        const name = normName($c('#dlgName').value);
+        if(!NAME_RE.test(name) || name === ACC.user) return 'Bitte einen anderen gültigen Benutzernamen eingeben.';
+        const pk = await peerKeys(name);
+        if(!pk) return '@' + name + ' wurde nicht gefunden oder hat den Chat noch nie geöffnet.';
+        if(pk.bad) return 'Der Schlüssel von @' + name + ' hat sich geändert. Aus Sicherheitsgründen geht das nicht.';
+        startDm(name);
+      });
+    }
+  }
+  async function addPrivate(g, announce){
+    if(!CHAT.priv.some(x => x.id === g.id)){
+      g.aes = await crypto.subtle.importKey('raw', fromB64(g.key), 'AES-GCM', false, ['encrypt', 'decrypt']);
+      g.kind = 'priv'; CHAT.priv.push(g); savePriv();
+    }
+    selectChannel(CHAT.priv.find(x => x.id === g.id));
+    if(announce) flash('Gruppe erstellt. Über „Einladungscode“ oben holst du den Code für deine Leute.');
+  }
+  document.getElementById('chatBtn').addEventListener('click', openChat);
 
 
   // ---- Start ----
